@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-</head>
-<body>
-<title>NK Desinec</title>
+<title>NK Desinec – Nogometni klub Desinec</title>
+<meta name="description" content="Službena stranica NK Desinec: obavijesti, raspored utakmica, termini treninga, upisi u klub i uplata članarine.">
+<meta name="theme-color" content="#1f57ad">
+<meta property="og:title" content="NK Desinec – Nogometni klub Desinec">
+<meta property="og:description" content="Obavijesti, utakmice, treninzi, upisi i članarina na jednom mjestu.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 /* Layout: club-blue bar and hero with the red-and-white checkerboard strip from the crest, content on cool white */
 :root{
@@ -15,7 +19,7 @@
   --pitch:#1f57ad; --pitch-on:#ffffff; --chalk:#f6f8fc; --card:#ffffff; --ink:#14213a; --muted:#5a6578;
   --line:#d9dfea; --accent:#e01820; --accent-ink:#ffffff; --danger:#a3261a; --ok:#1e7a3c;
   --btn:#1f57ad; --btn-ink:#ffffff;
-  --f-display:"Barlow Condensed","Arial Narrow",sans-serif; --f-body:"Barlow",system-ui,sans-serif;
+  --f-display:"Rubik",system-ui,sans-serif; --f-body:"Nunito Sans",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --pitch:#12306a; --pitch-on:#ffffff; --chalk:#0d1424; --card:#162036; --ink:#eef1f8; --muted:#9aa7bf;
@@ -31,12 +35,12 @@ body{background:var(--chalk);color:var(--ink);font-family:var(--f-body);font-siz
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pitch);z-index:20}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.02em;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:800}
-h3{font-size:1.35rem;font-weight:700}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:600}
 a{color:inherit}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--pitch);color:var(--pitch-on)}
 .bar .wrap{display:flex;align-items:center;gap:16px;padding-block:10px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:1.4rem;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:1.1rem;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .crest{display:block;flex:none;background:var(--crest) center/contain no-repeat}
 .brand .crest{width:40px;height:39px}
 .hero .crest{width:116px;height:114px;margin-bottom:16px}
@@ -53,11 +57,11 @@ a.tile p{color:var(--muted)}
 .hero{position:relative;background:var(--pitch);color:var(--pitch-on);padding-block:36px 60px;background-image:repeating-linear-gradient(90deg,transparent 0 78px,rgba(255,255,255,.04) 78px 156px)}
 .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:end}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-conic-gradient(var(--accent) 0 25%,#fff 0 50%) 0 0/32px 32px}
-.hero h1{font-size:clamp(3rem,11vw,6rem);font-weight:800}
+.hero h1{font-size:clamp(2rem,8vw,3.8rem);font-weight:800}
 .hero p{max-width:46ch;opacity:.9;margin:14px 0 0}
 .next{background:var(--card);color:var(--ink);border-radius:6px;padding:18px;min-width:0}
 .next small,.tag{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.85rem;color:var(--muted)}
-.next .vs{font-family:var(--f-display);font-size:1.7rem;font-weight:800;text-transform:uppercase;line-height:1.1;margin:6px 0}
+.next .vs{font-family:var(--f-display);font-size:1.3rem;font-weight:700;text-transform:uppercase;line-height:1.1;margin:6px 0}
 .next .meta{color:var(--muted);font-size:.95rem}
 section{padding-block:48px 8px}
 .head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:20px}
@@ -67,15 +71,30 @@ section{padding-block:48px 8px}
 .card h3{margin:4px 0 6px}
 .card p{margin:0;overflow-wrap:anywhere}
 .badge{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--accent-ink);margin-left:6px;vertical-align:middle}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:.88rem;font-weight:600}
+.chips button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.teams{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.tm{display:inline-flex;align-items:center;gap:7px;font-weight:700}
+.cr{width:28px;height:28px;flex:none;border-radius:50%;object-fit:contain;display:inline-flex;align-items:center;justify-content:center;font:700 .68rem var(--f-display);color:var(--muted);background:var(--chalk);border:1px solid var(--line)}
+.tm .crest{width:28px;height:27px}
+.mi{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-top:4px;color:var(--muted);font-size:.88rem}
+.badge.away{background:var(--pitch);margin-left:0}
+.badge.home{margin-left:0}
+.map{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card);aspect-ratio:16/9;min-height:280px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.where{margin-top:14px}
+.where .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .rows{display:grid;gap:8px}
-.row{display:grid;grid-template-columns:88px 1fr auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
-.row .d{font-family:var(--f-display);font-weight:800;font-size:1.25rem;line-height:1.05;text-transform:uppercase}
+.row{display:grid;grid-template-columns:96px 1fr auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+.row .d{font-family:var(--f-display);font-weight:700;font-size:1.05rem;line-height:1.05;text-transform:uppercase}
 .row .d span{display:block;font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.05em}
 .row .m{min-width:0;overflow-wrap:anywhere}
 .row .m b{font-weight:600}
 .row .m small{display:block;color:var(--muted)}
 .rows h3.sub{margin:14px 0 2px;color:var(--muted)}
-.score{font-family:var(--f-display);font-weight:800;font-size:1.5rem;white-space:nowrap}
+.score{font-family:var(--f-display);font-weight:700;font-size:1.3rem;white-space:nowrap}
+.score small{font-size:.7rem;color:var(--muted);font-weight:700}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 table{border-collapse:collapse;width:100%;min-width:440px}
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -113,6 +132,8 @@ footer p{margin:2px 0;overflow-wrap:anywhere}
   nav{width:100%}
 }
 </style>
+</head>
+<body>
 
 <header class="bar"><div class="wrap">
   <a class="brand" href="#pocetna" aria-label="NK Desinec, početna stranica">
@@ -164,6 +185,7 @@ footer p{margin:2px 0;overflow-wrap:anywhere}
 <div class="wrap">
 <section id="utakmice">
   <div class="head"><h2>Utakmice</h2><p>Raspored i rezultati</p></div>
+  <div class="chips" id="age-chips" role="group" aria-label="Uzrast" hidden></div>
   <div class="rows" id="matches"></div>
 </section>
 </div>
@@ -249,6 +271,16 @@ footer p{margin:2px 0;overflow-wrap:anywhere}
     <div class="card"><h3>Facebook</h3><p><a href="https://www.facebook.com/nkdesinec/?locale=hr_HR" target="_blank" rel="noopener">Facebook stranica kluba</a></p></div>
   </div>
 </section>
+<section id="gdje">
+  <div class="head"><h2>Gdje se nalazimo?</h2><p>Igrašte NK Desinec</p></div>
+  <div class="map"><iframe title="Karta: igrašte NK Desinec, Zagrebačka ul. 16, Gornji Desinec" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=NK+Desinec,+Zagreba%C4%8Dka+ul.+16,+10450+Gornji+Desinec&output=embed"></iframe></div>
+  <div class="card where">
+    <h3>NK Desinec</h3>
+    <p><b>Adresa:</b> Zagrebačka ul. 16, 10450 Gornji Desinec</p>
+    <p style="margin-top:10px">Igrašte i klupske prostorije nalaze se u Gornjem Desincu, u Zagrebačkoj ulici na kućnom broju 16. Do nas najlakše dolazite automobilom: u navigaciju upišite adresu ili iskoristite gumb ispod, a karta će vas dovesti izravno do igrašta. Na dan utakmica dolazite li s većom skupinom, preporučujemo da krenete malo ranije.</p>
+    <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=NK+Desinec,+Zagreba%C4%8Dka+ul.+16,+10450+Gornji+Desinec" target="_blank" rel="noopener">Upute za vožnju</a><a class="btn" href="https://maps.app.goo.gl/KEizeNn1x61E2z8J6" target="_blank" rel="noopener" style="background:transparent;color:var(--ink);border:1px solid var(--line)">Otvori u Google kartama</a></div>
+  </div>
+</section>
 </div>
 </div>
 </main>
@@ -264,6 +296,8 @@ footer p{margin:2px 0;overflow-wrap:anywhere}
     <p>Telefon: <span class="ct-phone"></span></p>
     <p><a href="https://www.facebook.com/nkdesinec/?locale=hr_HR" target="_blank" rel="noopener">Facebook stranica kluba</a></p>
   </div>
+</div>
+  <div style="flex-basis:100%;border-top:1px solid rgba(255,255,255,.2);padding-top:12px;opacity:.8;font-size:.85rem">© <span id="yr"></span> NK Desinec. Sva prava pridržana.</div>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bwip-js/3.4.3/bwip-js-min.js"></script>
@@ -272,13 +306,32 @@ footer p{margin:2px 0;overflow-wrap:anywhere}
 "use strict";
 /* ===== PODACI KLUBA: ovdje se mijenja sadržaj stranice =====
    news:      {title, date:"2026-12-06", body}
-   matches:   {date:"2026-12-13", time:"15:00", home, away, place, comp, result:"2:1" (prazno dok nije odigrano)}
+   matches:   {age:"Pioniri", date:"2026-12-13", time:"15:00", home:"NK Desinec", away:"NK Primjer", place, comp, round:5,
+               result:"2:1" (prazno dok nije odigrano), homeCrest:"", awayCrest:"" (poveznica na sliku grba; nije obavezno)}
    trainings: {grp, day, time, place}                                                                   */
 var CLUB={
+ team:"Desinec", /* dio imena po kojem se prepoznaje naš klub (doma/gosti) */
+ ages:["Seniori","Juniori (U-19)","Kadeti (U-17)","Stariji pioniri (U-15)","Mlađi pioniri (U-13)","Limači (U-11)","Početnici (U-9)"],
  news:[],
- matches:[],
+ /* redak: [kolo, datum, sat, domaćin, gost, rezultat, bb(true = bez borbe)] */
+ matches:(function(){var L=[],D="NK Desinec";
+  function A(age,comp,rows){rows.forEach(function(r){L.push({age:age,comp:comp,round:r[0],date:r[1],time:r[2],home:r[3],away:r[4],result:r[5],bb:!!r[6]})})}
+  A("Seniori","2. ŽNL zapad 26/27",[
+   [1,"2026-09-05","17:30","NK Novaki",D,"5:1"],[2,"2026-09-13","17:00","NK Sloga-Suza",D,"2:2"],[3,"2026-09-20","17:00",D,"NK Krašić","8:3"],
+   [4,"2026-09-27","16:30","NK Zdenčina",D,"0:2"],[5,"2026-10-04","16:30",D,"NK Savski Marof","4:9"],[6,"2026-10-10","16:00","NK Croatia Pojatno",D,"10:3"],
+   [7,"2026-10-18","16:00",D,"NK BSK Brdovec","2:1"],[8,"2026-10-25","15:00","NK Vrh",D,"11:1"],[9,"2026-11-08","14:30",D,"NK Samoborski Otok","2:8"],
+   [10,"2026-11-15","14:00","NK Donja Kupčina",D,"6:1"],[11,"2026-11-22","14:00",D,"NK Kupinec","6:2"]]);
+  A("Juniori (U-19)","2. liga juniori NSZŽ 26/27",[
+   [2,"2026-09-12","17:00","NK Dinamo Jakovlje",D,"15:0"],[3,"2026-09-20","14:00",D,"NK Ban Jelačić (B)","3:15"],[4,"2026-09-26","17:00","NK Kloštar",D,"13:0"],
+   [1,"2026-09-30","20:30","NK Sloboda Gradec",D,"10:2"],[5,"2026-10-04","13:00",D,"NK Sava (D)","2:8"],[6,"2026-10-10","16:00","NK Dinamo Hidrel",D,"3:0",true],
+   [7,"2026-10-18","12:30",D,"NK Dubrava","6:1"],[9,"2026-11-08","11:30",D,"NK Vatrogasac (Z)","0:3"],[10,"2026-11-21","10:00",D,"NK Sloboda Gradec","7:1"]]);
+  A("Stariji pioniri (U-15)","2. liga Pioniri A NSZŽ 26/27",[
+   [1,"2026-09-05","09:30","NK Sutla-Laduč",D,"10:0"],[2,"2026-09-13","11:30",D,"NK BSK Brdovec","0:3",true],[3,"2026-09-20","10:00","NK Dinamo Jakovlje",D,"6:0"],
+   [4,"2026-09-27","10:00",D,"NK Sava Strmec","0:8"],[5,"2026-10-03","11:30","NK Top",D,"3:0",true],[6,"2026-10-10","10:00",D,"NK Zrinski","0:3",true],
+   [9,"2026-11-08","11:00",D,"NK Mladost Okić Klinča Sela","3:7"],[10,"2026-11-14","18:30","NK Bistra II",D,"3:0",true],[11,"2026-11-22","10:00",D,"NK Pušća","0:3"]]);
+  return L})(),
  trainings:[],
- contact:{ground:"",email:"",phone:""},
+ contact:{ground:"Zagrebačka ul. 16, 10450 Gornji Desinec",email:"",phone:""},
  pay:{name:"NK Desinec",addr:"Španjolska ulica 2",city:"10090 Zagreb",iban:"HR2823600003119028076",model:"HR99",ref:"2027",
   fees:"Početnici i mlađi uzrasti; 30\nPioniri i kadeti; 30\nJuniori i seniori; 30"}
 };
@@ -313,21 +366,42 @@ function renderNews(){var g=$("news");g.textContent="";var l=sortedNews();
  l.forEach(function(n){g.appendChild(newsCard(n,true))})}
 
 /* Utakmice */
+var ageFilter="Sve";
+function isOurs(n){return String(n||"").toLowerCase().indexOf(String(CLUB.team||"Desinec").toLowerCase())>=0}
+function initials(n){return String(n||"?").replace(/^(NK|HNK|GNK|ŠNK|SNK|NŠ)\s+/i,"").split(/\s+/).slice(0,2).map(function(w){return w.charAt(0).toUpperCase()}).join("")}
+function teamEl(name,url){var t=el("span","tm");
+ if(isOurs(name)){var c=el("span","crest");c.setAttribute("role","img");c.setAttribute("aria-label","Grb "+name);t.appendChild(c)}
+ else if(url){var i=el("img","cr");i.src=url;i.alt="";i.loading="lazy";i.onerror=function(){var f=el("span","cr",initials(name));f.setAttribute("aria-hidden","true");i.replaceWith(f)};t.appendChild(i)}
+ else{var f=el("span","cr",initials(name));f.setAttribute("aria-hidden","true");t.appendChild(f)}
+ t.appendChild(document.createTextNode(name));return t}
+function roundText(r){if(r==null||r==="")return "";return /^\d+$/.test(String(r))?r+". kolo":String(r)}
 function matchRow(m){var row=el("div","row");var d=fmtDate(m.date);var dd=el("div","d",d.a);dd.appendChild(el("span",null,d.b+(m.time?" "+m.time:"")));row.appendChild(dd);
- var mm=el("div","m");mm.appendChild(el("b",null,m.home+" – "+m.away));mm.appendChild(el("small",null,[m.comp,m.place].filter(Boolean).join(" · ")));row.appendChild(mm);
- if(m.result)row.appendChild(el("div","score",m.result));return row}
+ var mm=el("div","m");var tm=el("div","teams");tm.appendChild(teamEl(m.home,m.homeCrest));tm.appendChild(el("span",null,"–"));tm.appendChild(teamEl(m.away,m.awayCrest));mm.appendChild(tm);
+ var mi=el("div","mi");var home=isOurs(m.home),away=isOurs(m.away);
+ if(home||away)mi.appendChild(el("span","badge "+(home?"home":"away"),home?"Doma":"Gosti"));
+ var info=[m.age,roundText(m.round),m.comp,m.place].filter(Boolean).join(" · ");if(info)mi.appendChild(el("span",null,info));
+ mm.appendChild(mi);row.appendChild(mm);
+ if(m.result){var sc=el("div","score",m.result);if(m.bb){sc.appendChild(document.createTextNode(" "));sc.appendChild(el("small",null,"BB"))}row.appendChild(sc)}return row}
 function splitMatches(){var t=today();var isUp=function(m){return !m.result&&m.date>=t};
  var key=function(m){return m.date+(m.time||"")};
  return {up:CLUB.matches.filter(isUp).sort(function(a,b){return key(a).localeCompare(key(b))}),
   past:CLUB.matches.filter(function(m){return !isUp(m)}).sort(function(a,b){return key(b).localeCompare(key(a))})}}
-function renderMatches(){var r=$("matches");r.textContent="";var s=splitMatches();
- if(!s.up.length&&!s.past.length)r.appendChild(el("p","note","Raspored utakmica bit će objavljen."));
- s.up.forEach(function(m){r.appendChild(matchRow(m))});
- if(s.past.length){if(s.up.length)r.appendChild(el("h3","sub","Rezultati"));s.past.forEach(function(m){r.appendChild(matchRow(m))})}
- renderNext(s.up)}
+function renderChips(){var c=$("age-chips");c.textContent="";
+ var have=CLUB.matches.map(function(m){return m.age}).filter(Boolean);
+ var ages=CLUB.ages.filter(function(a){return have.indexOf(a)>=0}).concat(have.filter(function(a,i){return CLUB.ages.indexOf(a)<0&&have.indexOf(a)===i}));
+ if(!ages.length){c.hidden=true;return}
+ c.hidden=false;if(ageFilter!=="Sve"&&ages.indexOf(ageFilter)<0)ageFilter="Sve";
+ ["Sve"].concat(ages).forEach(function(a){var b=el("button",null,a);b.type="button";b.setAttribute("aria-pressed",String(a===ageFilter));
+  b.onclick=function(){ageFilter=a;renderMatches()};c.appendChild(b)})}
+function renderMatches(){var r=$("matches");r.textContent="";var s=splitMatches();renderNext(s.up);renderChips();
+ var f=function(m){return ageFilter==="Sve"||m.age===ageFilter};var up=s.up.filter(f),past=s.past.filter(f);
+ if(!up.length&&!past.length)r.appendChild(el("p","note",ageFilter==="Sve"?"Raspored utakmica bit će objavljen.":"Za ovaj uzrast nema utakmica."));
+ up.forEach(function(m){r.appendChild(matchRow(m))});
+ if(past.length){if(up.length)r.appendChild(el("h3","sub","Rezultati"));past.forEach(function(m){r.appendChild(matchRow(m))})}}
 function renderNext(up){var n=$("next");n.textContent="";n.appendChild(el("small",null,"Sljedeća utakmica"));
  var m=up[0];if(!m){n.appendChild(el("div","vs","Termin uskoro"));n.appendChild(el("div","meta","Raspored će biti objavljen."));return}
  n.appendChild(el("div","vs",m.home+" – "+m.away));var d=fmtDate(m.date);
+ n.appendChild(el("div","meta",[m.age,roundText(m.round)].filter(Boolean).join(" · ")));
  n.appendChild(el("div","meta",d.b+", "+fmtLong(m.date)+(m.time?" u "+m.time:"")+(m.place?" · "+m.place:"")))}
 
 /* Treninzi */
@@ -397,6 +471,7 @@ function route(){var n=(location.hash||"").slice(1);if(VIEWS.indexOf(n)<0)n="poc
  window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
+var yr=$("yr");if(yr)yr.textContent=new Date().getFullYear();
 fillContact();renderNews();renderMatches();renderTrainings();renderHome();renderPay();setupSignup();route();
 })();
 </script>
