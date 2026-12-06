@@ -232,6 +232,33 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
 @keyframes crestGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(80,150,255,.45)) drop-shadow(0 0 2px rgba(255,42,54,.25))}50%{filter:drop-shadow(0 0 20px rgba(110,170,255,.95)) drop-shadow(0 0 12px rgba(255,42,54,.6))}}
 @keyframes menuIn{from{opacity:0;transform:translateY(-12px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes itemIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.head h2 a.hlink{color:inherit;font-size:inherit;font-weight:inherit;text-decoration:none}
+.hlink::after{content:" \2192";display:inline-block;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .3s;color:var(--accent);text-shadow:none}
+.hlink:hover::after,.hlink:focus-visible::after{opacity:1;transform:none}
+.hist{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.hist-year{font-family:var(--f-display);font-weight:900;font-size:clamp(3.4rem,11vw,6rem);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--accent);filter:drop-shadow(0 0 12px rgba(255,42,54,.35))}
+.hist-year small{display:block;max-width:15ch;margin-top:10px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.35;-webkit-text-stroke:0;color:var(--muted)}
+.sp-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sp-empty{margin:0;padding:12px 14px;border:1px dashed var(--line);border-radius:8px;width:100%}
+.sp{padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-weight:700}
+@media(max-width:760px){.hist{grid-template-columns:1fr}}
+.next .next-all{margin-top:14px;padding:7px 15px;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-radius:99px}
+.cs{position:relative}
+.cs.open{z-index:40}
+.card:has(.cs.open){position:relative;z-index:6}
+.cs-native{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:0;top:0}
+.cs .cs-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 14px;border-radius:10px;background:var(--chalk);color:var(--ink);border:1px solid var(--line);font-family:var(--f-body);font-weight:700;font-size:.95rem;text-align:left;transition:border-color .25s,box-shadow .25s,transform .25s}
+.cs .cs-btn:hover{border-color:#3d86f0;box-shadow:0 0 18px rgba(45,116,221,.3)}
+.cs.open .cs-btn{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,42,54,.18),0 0 22px rgba(255,42,54,.25)}
+.cs-lab{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-btn svg{width:12px;height:12px;flex:none;color:var(--accent);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.cs.open .cs-btn svg{transform:rotate(180deg)}
+.cs-list{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:50;margin:0;padding:8px;list-style:none;max-height:272px;overflow-y:auto;overflow-x:hidden;border-radius:14px;border:1px solid rgba(90,150,255,.45);background:linear-gradient(160deg,rgba(20,52,116,.98),rgba(8,24,62,.98));backdrop-filter:blur(12px);box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 34px rgba(45,116,221,.35);transform-origin:50% 0;scrollbar-width:thin;scrollbar-color:#3d86f0 transparent}
+.cs-list:not([hidden]){animation:menuIn .28s cubic-bezier(.2,.9,.25,1.1)}
+.cs-list li{position:relative;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:9px;font-weight:700;font-size:.92rem;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .2s;animation:itemIn .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*22ms)}
+.cs-list li:hover,.cs-list li.act{background:linear-gradient(90deg,rgba(255,42,54,.3),rgba(45,116,221,.22));transform:translateX(4px);box-shadow:inset 3px 0 0 var(--accent)}
+.cs-list li.sel{background:rgba(45,116,221,.3);box-shadow:inset 3px 0 0 var(--accent)}
+.cs-list li.sel::after{content:"\2713";margin-left:auto;color:#ff6a72;font-weight:900}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hero .crest,.hero::before{transform:none}}
 </style>
 </head>
@@ -259,19 +286,29 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
 </div></div>
 <div class="wrap">
 <section>
-  <div class="head"><h2>Zadnje obavijesti</h2><a href="#obavijesti">Sve obavijesti →</a></div>
+  <div class="head"><h2><a class="hlink" href="#obavijesti">Zadnje <span class="hl">obavijesti</span></a></h2></div>
   <div class="grid" id="h-news"></div>
 </section>
-<section>
-  <div class="head"><h2>Nadolazeće utakmice</h2><a href="#utakmice">Cijeli raspored →</a></div>
-  <div class="rows" id="h-matches"></div>
+<section id="povijest">
+  <div class="head"><h2>Povijest kluba</h2><p>Kratki pregled iz javno dostupnih izvora</p></div>
+  <div class="hist">
+    <div class="hist-year" aria-label="Godina 1935.">1935<small>godina osnutka prema Nogometnom leksikonu</small></div>
+    <div class="card">
+      <p>NK Desinec nogometni je klub iz Desinca kraj Jastrebarskog. U Nogometnom leksikonu Leksikografskog zavoda Miroslav Krleža klub se među klubovima Nogometnog saveza Zagrebačke županije vodi s godinom 1935., što znači da se u mjestu igra nogomet više od devedeset godina.</p>
+      <p style="margin-top:10px">Klub djeluje u sustavu Nogometnog središta Jastrebarsko i Nogometnog saveza Zagrebačke županije. Seniori se natječu u 2. ŽNL zapad, a uz njih nastupaju i mlađe uzrasne skupine: juniori i pioniri, koji igraju u ligama Nogometnog saveza Zagrebačke županije.</p>
+      <p style="margin-top:10px">Osim prvenstava, klub je organizirao i malonogometni Zimski kup, uz pomoć Grada Jastrebarskog i Sportske zajednice, na kojem su uz domaće nastupile i momčadi iz okolice i Zagreba. Domaće utakmice igraju se na igralištu u Gornjem Desincu.</p>
+    </div>
+  </div>
 </section>
-<section>
-  <div class="head"><h2>Brze veze</h2></div>
-  <div class="grid">
-    <a class="card tile" href="#treninzi"><h3>Termini treninga</h3><p>Kada i gdje treniraju pojedine skupine.</p></a>
-    <a class="card tile" href="#upisi"><h3>Upisi u klub</h3><p>Prijavnica za nove igrače.</p></a>
-    <a class="card tile" href="#clanarina"><h3>Članarina</h3><p>Podaci za uplatu i barkod za bankovnu aplikaciju.</p></a>
+<section id="sponzori">
+  <div class="head"><h2><span class="hl">Sponzori</span></h2><p>Hvala onima koji podržavaju klub</p></div>
+  <div class="card">
+    <h3>Naši sponzori</h3>
+    <p>Zahvaljujemo svim sponzorima i prijateljima kluba koji nas podržavaju.</p>
+    <div class="sp-grid" id="sponsors">
+      <!-- Dodaj sponzora: <div class="sp">Naziv sponzora</div> -->
+      <p class="note sp-empty">Popis sponzora bit će objavljen uskoro.</p>
+    </div>
   </div>
 </section>
 </div>
@@ -340,8 +377,9 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
     <div class="card">
       <h3>Što je potrebno</h3>
       <p>Za upis je obično potrebna liječnička potvrda o sposobnosti za igranje nogometa, kopija osobne iskaznice ili rodnog lista te potpisana suglasnost roditelja za maloljetne igrače. Točan popis potvrđuje trener ili tajnik kluba.</p>
-      <h3 style="margin-top:16px">Kako poslati prijavu</h3>
-      <p>Ispunite obrazac i pošaljite pripremljenu prijavu klubu na e-mail <span class="ct-email"></span> ili je predajte treneru. Klub će vam se javiti.</p>
+      <h3 style="margin-top:16px">Cjenik članarine</h3>
+      <p class="note" style="margin:6px 0 10px">Mjesečna članarina prema uzrastu.</p>
+      <div class="tbl"><table style="min-width:0"><thead><tr><th>Uzrast</th><th class="n">Članarina</th></tr></thead><tbody id="price-list"></tbody></table></div>
     </div>
   </div>
 </section>
@@ -515,11 +553,13 @@ function renderMatches(){var r=$("matches");r.textContent="";var s=splitMatches(
  if(!up.length&&!past.length)r.appendChild(el("p","note",ageFilter==="Sve"?"Raspored utakmica bit će objavljen.":"Za ovaj uzrast nema utakmica."));
  up.forEach(function(m){r.appendChild(matchRow(m))});
  if(past.length){if(up.length)r.appendChild(el("h3","sub","Rezultati"));past.forEach(function(m){r.appendChild(matchRow(m))})}}
-function renderNext(up){var n=$("next");n.textContent="";n.appendChild(el("small",null,"Sljedeća utakmica"));
- var m=up[0];if(!m){n.appendChild(el("div","vs","Termin uskoro"));n.appendChild(el("div","meta","Raspored će biti objavljen."));return}
+function renderNext(up){var n=$("next");n.textContent="";n.appendChild(el("small",null,"Sljedeća utakmica seniora"));
+ var m=up.filter(function(x){return x.age==="Seniori"})[0];
+ var all=el("a","btn next-all","Sve utakmice →");all.href="#utakmice";
+ if(!m){n.appendChild(el("div","vs","Termin uskoro"));n.appendChild(el("div","meta","Raspored će biti objavljen."));n.appendChild(all);return}
  n.appendChild(el("div","vs",m.home+" – "+m.away));var d=fmtDate(m.date);
  n.appendChild(el("div","meta",[m.age,roundText(m.round)].filter(Boolean).join(" · ")));
- n.appendChild(el("div","meta",d.b+", "+fmtLong(m.date)+(m.time?" u "+m.time:"")+(m.place?" · "+m.place:"")))}
+ n.appendChild(el("div","meta",d.b+", "+fmtLong(m.date)+(m.time?" u "+m.time:"")+(m.place?" · "+m.place:"")));n.appendChild(all)}
 
 /* Treninzi */
 function renderTrainings(){var t=$("trainings");t.textContent="";
@@ -530,9 +570,7 @@ function renderTrainings(){var t=$("trainings");t.textContent="";
 function renderHome(){var g=$("h-news");g.textContent="";var l=sortedNews().slice(0,3);
  if(!l.length)g.appendChild(el("p","note","Trenutno nema obavijesti."));
  l.forEach(function(n){g.appendChild(newsCard(n,false))});
- var r=$("h-matches");r.textContent="";var up=splitMatches().up.slice(0,3);
- if(!up.length)r.appendChild(el("p","note","Raspored utakmica bit će objavljen."));
- up.forEach(function(m){r.appendChild(matchRow(m))})}
+ var r=$("h-matches");if(r){r.textContent="";splitMatches().up.slice(0,3).forEach(function(m){r.appendChild(matchRow(m))})}}
 
 /* Članarina i barkod (HUB3, PDF417) */
 var CFG=CLUB.pay,payInit=false;
@@ -541,6 +579,7 @@ function feeList(){return String(CFG.fees||"").split("\n").map(function(l){var p
 function opisText(){var ime=$("p-ime").value.trim();var mj=$("p-mj").value+"/"+$("p-god").value;return clean("Clanarina "+(ime||"igrac")+" "+mj,35)}
 function renderPay(){
  var gs=$("p-grp"),ms=$("p-mj");
+ var pl=$("price-list");if(pl){pl.textContent="";feeList().forEach(function(x){var tr=el("tr");tr.appendChild(el("td",null,x.g));tr.appendChild(el("td","n x",x.amt?money(x.amt):"iznos nije upisan"));pl.appendChild(tr)})}
  if(!payInit){payInit=true;var d=new Date();
   var ys=$("p-god");MJN.forEach(function(n,i){var o=el("option",null,n.charAt(0).toUpperCase()+n.slice(1));o.value=String(i+1).padStart(2,"0");ms.appendChild(o)});
   for(var y=2027;y<=2040;y++){var oy=el("option",null,String(y));oy.value=String(y);ys.appendChild(oy)}
@@ -673,6 +712,43 @@ var tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFram
  de.style.setProperty("--sy",Math.min(y,700));de.style.setProperty("--p",m>0?Math.min(1,y/m):0);
  if(bar)bar.classList.toggle("sc",y>8)})}
 window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
+/* ===== prilagođeni padajući izbornici (članarina) ===== */
+(function(){
+var all=[];
+function closeAll(except){all.forEach(function(c){if(c!==except)c.close()})}
+function enhance(sel){
+ if(!sel||sel._cs)return;sel._cs=1;
+ var wrap=document.createElement("div");wrap.className="cs";
+ var btn=document.createElement("button");btn.type="button";btn.className="cs-btn alt";btn.setAttribute("aria-haspopup","listbox");btn.setAttribute("aria-expanded","false");
+ var lab=document.createElement("span");lab.className="cs-lab";btn.appendChild(lab);
+ btn.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+ var list=document.createElement("ul");list.className="cs-list";list.setAttribute("role","listbox");list.hidden=true;
+ sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);wrap.appendChild(btn);wrap.appendChild(list);
+ sel.classList.add("cs-native");sel.tabIndex=-1;sel.setAttribute("aria-hidden","true");
+ wrap.addEventListener("click",function(e){e.preventDefault()});
+ var act=-1,api={close:close};all.push(api);
+ function label(){var o=sel.options[sel.selectedIndex];lab.textContent=o?o.text:""}
+ function build(){list.textContent="";Array.prototype.forEach.call(sel.options,function(o,i){var li=document.createElement("li");li.setAttribute("role","option");li.textContent=o.text;li.style.setProperty("--i",Math.min(i,9));
+  if(i===sel.selectedIndex){li.className="sel";li.setAttribute("aria-selected","true")}
+  li.addEventListener("mousedown",function(e){e.preventDefault()});li.addEventListener("click",function(){pick(i)});list.appendChild(li)});label()}
+ function mark(i){act=i;Array.prototype.forEach.call(list.children,function(li,k){li.classList.toggle("act",k===i)});var li=list.children[i];if(li&&li.scrollIntoView)li.scrollIntoView({block:"nearest"})}
+ function pick(i){if(sel.selectedIndex!==i){sel.selectedIndex=i;sel.dispatchEvent(new Event("change",{bubbles:true}))}build();close();btn.focus()}
+ function open(){if(!list.hidden)return;closeAll(api);build();list.hidden=false;wrap.classList.add("open");btn.setAttribute("aria-expanded","true");mark(Math.max(0,sel.selectedIndex));
+  var s=list.children[sel.selectedIndex];if(s)list.scrollTop=s.offsetTop-list.clientHeight/2+s.offsetHeight/2}
+ function close(){if(list.hidden)return;list.hidden=true;wrap.classList.remove("open");btn.setAttribute("aria-expanded","false")}
+ btn.addEventListener("click",function(e){e.stopPropagation();if(list.hidden)open();else close()});
+ btn.addEventListener("keydown",function(e){var n=sel.options.length;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(list.hidden){open();return}mark(Math.min(n-1,Math.max(0,act+(e.key==="ArrowDown"?1:-1))))}
+  else if(e.key==="Enter"||e.key===" "){e.preventDefault();if(list.hidden)open();else pick(act)}
+  else if(e.key==="Escape"){close()}
+  else if(e.key==="Home"&&!list.hidden){e.preventDefault();mark(0)}
+  else if(e.key==="End"&&!list.hidden){e.preventDefault();mark(n-1)}});
+ document.addEventListener("click",function(e){if(!wrap.contains(e.target))close()});
+ sel.addEventListener("change",build);
+ if(window.MutationObserver)new MutationObserver(build).observe(sel,{childList:true});
+ build()}
+Array.prototype.forEach.call(document.querySelectorAll("#payform select"),enhance);
 })();
 </script>
 
