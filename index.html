@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@500;600;700;800&display=swap">
 <style>
 /* Layout: club-blue bar and hero with the red-and-white checkerboard strip from the crest, content on cool white */
 :root{
@@ -19,7 +19,7 @@
   --pitch:#1f57ad; --pitch-on:#ffffff; --chalk:#f6f8fc; --card:#ffffff; --ink:#14213a; --muted:#5a6578;
   --line:#d9dfea; --accent:#e01820; --accent-ink:#ffffff; --danger:#a3261a; --ok:#1e7a3c;
   --btn:#1f57ad; --btn-ink:#ffffff;
-  --f-display:"Rubik",system-ui,sans-serif; --f-body:"Nunito Sans",system-ui,sans-serif;
+  --f-display:"Montserrat",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --pitch:#12306a; --pitch-on:#ffffff; --chalk:#0d1424; --card:#162036; --ink:#eef1f8; --muted:#9aa7bf;
@@ -143,6 +143,96 @@ footer p{margin:2px 0;overflow-wrap:anywhere}
   .bar .wrap{flex-direction:column;align-items:flex-start;gap:4px}
   nav{width:100%}
 }
+
+/* ===== Sonar-inspired motion + highlights (plava / bijela / crvena) ===== */
+html{scroll-behavior:smooth}
+.bar{transition:box-shadow .3s,padding .3s}
+.bar.sc{box-shadow:0 8px 28px rgba(8,25,60,.38)}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#fff,var(--accent));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+nav a:hover,nav a:focus-visible{box-shadow:inset 0 -3px 0 var(--accent)}
+.hero{overflow:hidden;padding-block:56px 84px;background-image:repeating-linear-gradient(90deg,transparent 0 78px,rgba(255,255,255,.05) 78px 156px),linear-gradient(135deg,#143d85 0%,#1f57ad 55%,#2d74dd 100%)}
+.hero::before{content:"";position:absolute;right:-70px;top:0;bottom:0;width:200px;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(224,24,32,.9) 22px 34px,transparent 34px 56px);opacity:.55;transform:translate3d(calc(var(--sy,0)*-.18px),0,0)}
+.hero .wrap{position:relative;z-index:1}
+.hero .crest{transform:translate3d(0,calc(var(--sy,0)*.22px),0) rotate(calc(var(--sy,0)*.035deg));will-change:transform}
+.hero h1{font-size:clamp(2rem,8vw,4.2rem);font-weight:800;line-height:1.05}
+.hero p{font-size:1.12rem;opacity:.95}
+.hl,.em{background-repeat:no-repeat;background-size:0 100%;padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .9s cubic-bezier(.2,.7,.2,1) .35s}
+.hl{background-image:linear-gradient(transparent 58%,var(--accent) 58% 92%,transparent 92%)}
+.em{font-weight:800;background-image:linear-gradient(transparent 66%,var(--accent) 66%)}
+.hero .hl,.hero .em{color:#fff}
+.in .hl,.in .em,.in.hl,.in.em,html.no-io .hl,html.no-io .em{background-size:100% 100%}
+h2{font-size:clamp(1.8rem,5.5vw,2.8rem);font-weight:800}
+.head{border-bottom:0;position:relative;padding-bottom:14px}
+.head::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--accent) 0 64px,var(--pitch) 64px);transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) .15s}
+.head.in::after,html.no-io .head::after{transform:scaleX(1)}
+.card,.row{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.card{border-top:3px solid var(--pitch)}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,50,110,.18)}
+.row:hover{transform:translateX(5px);border-color:var(--accent);box-shadow:0 8px 20px rgba(20,50,110,.14)}
+.next{border-top:4px solid var(--accent);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+button:not([aria-pressed]):not(.navbtn):not(.alt):not(.del),.btn{background:var(--accent);color:#fff;transition:transform .2s,filter .2s}
+button:not([aria-pressed]):not(.navbtn):not(.alt):not(.del):hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.chips button{transition:background .2s,transform .2s}
+.chips button:hover{transform:translateY(-2px);border-color:var(--pitch)}
+footer{background-image:linear-gradient(90deg,#e01820 0 33.3%,#fff 33.3% 66.6%,#2d74dd 66.6%);background-size:100% 6px;background-repeat:no-repeat}
+.rv{opacity:0;transform:translate3d(0,34px,0);transition:opacity .75s ease var(--d,0ms),transform .85s cubic-bezier(.2,.7,.2,1) var(--d,0ms),box-shadow .3s,border-color .3s}
+.rv.in.card:hover{transform:translateY(-4px)}
+.rv.in.row:hover{transform:translateX(5px)}
+.rv.in{opacity:1;transform:none}
+/* ===== Noćni plavi izgled, deblji tekst i sjaj ===== */
+:root:root:root{--pitch:#0b2559;--pitch-on:#f1f5ff;--chalk:#071127;--card:#0e2146;--ink:#eaf0ff;--muted:#a9b9db;--line:#21407c;--accent:#ff2a36;--accent-ink:#fff;--danger:#ff8a7a;--ok:#5bc27f;--btn:#2f6fd6;--btn-ink:#fff;color-scheme:dark}
+body{font-weight:500;background:radial-gradient(900px 520px at 88% -4%,rgba(45,116,221,.28),transparent 62%),radial-gradient(760px 460px at -6% 42%,rgba(255,42,54,.13),transparent 62%),var(--chalk);background-repeat:no-repeat}
+::selection{background:var(--accent);color:#fff}
+p,.note,.mi,.m,td,label{font-weight:600}
+h1,h2{font-weight:900}
+h3{font-weight:800}
+nav a,.navbtn,.brand,.tag,.badge,th,button,.btn{font-weight:800}
+.row .d,.score,.tm{font-weight:800}
+h1,h2{text-shadow:0 0 34px rgba(60,130,240,.32)}
+h3,.brand,nav a,.tag,.row .d,.score{text-shadow:none}
+p,.mi,.m{text-shadow:none}
+.hero{background-image:repeating-linear-gradient(90deg,transparent 0 78px,rgba(255,255,255,.04) 78px 156px),radial-gradient(600px 380px at 20% 30%,rgba(60,130,255,.35),transparent 65%),linear-gradient(135deg,#071a43 0%,#0f3277 55%,#1a56b8 100%)}
+.hero::after{background:repeating-conic-gradient(#ff2a36 0 25%,#c9dcff 0 50%) 0 0/32px 32px}
+.hero h1{font-weight:900;font-size:clamp(2rem,8.4vw,4.4rem)}
+.hero p{font-weight:700;font-size:1.15rem}
+.hl,.em{animation:none;text-shadow:0 0 14px rgba(255,42,54,.3)}
+.hero .crest,.brand .crest{animation:crestGlow 3.4s ease-in-out infinite}
+#rmenu{min-width:240px;padding:8px;border-radius:14px;border:1px solid rgba(90,150,255,.45);background:linear-gradient(160deg,rgba(20,52,116,.97),rgba(8,24,62,.97));backdrop-filter:blur(12px);box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 34px rgba(45,116,221,.35);overflow:hidden;gap:4px;transform-origin:20% 0}
+#rmenu::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),#3d86f0)}
+#rmenu:not([hidden]){animation:menuIn .32s cubic-bezier(.2,.9,.25,1.1)}
+#rmenu a{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:10px;font-family:var(--f-display);font-weight:800;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s}
+#rmenu:not([hidden]) a{animation:itemIn .4s cubic-bezier(.2,.8,.2,1) both}
+#rmenu a:nth-child(1){animation-delay:.06s}#rmenu a:nth-child(2){animation-delay:.12s}#rmenu a:nth-child(3){animation-delay:.18s}
+#rmenu a::before{content:"⚽";display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:9px;background:rgba(61,134,240,.2);font-size:1rem;transition:transform .3s,background .3s}
+#rmenu a[href="#treninzi"]::before{content:"⏱"}
+#rmenu a[href="#tablica"]::before{content:"🏆"}
+#rmenu a::after{content:"→";margin-left:auto;font-size:1.05rem;opacity:0;transform:translateX(-10px);transition:opacity .25s,transform .25s}
+#rmenu a:hover,#rmenu a:focus-visible{background:linear-gradient(90deg,rgba(255,42,54,.3),rgba(45,116,221,.22));transform:translateX(5px);box-shadow:inset 3px 0 0 var(--accent),0 0 20px rgba(255,42,54,.25)}
+#rmenu a:hover::before,#rmenu a:focus-visible::before{background:var(--accent);transform:rotate(-8deg) scale(1.12)}
+#rmenu a:hover::after,#rmenu a:focus-visible::after{opacity:1;transform:none}
+#rmenu a[aria-current="page"]{background:rgba(45,116,221,.28);box-shadow:inset 3px 0 0 var(--accent)}
+#rmenu a::before,#rmenu a[href="#treninzi"]::before,#rmenu a[href="#tablica"]::before{content:"";font-size:0;background-color:rgba(61,134,240,.2);background-repeat:no-repeat;background-position:center;background-size:18px}
+#rmenu a[href="#utakmice"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpolygon fill='white' points='12,8.9 14.95,11.04 13.82,14.51 10.18,14.51 9.05,11.04'/%3E%3Cpath d='M12 8.9L12 5.8M12 5.8L8.44 3.19M12 5.8L15.56 3.19M14.95 11.04L17.9 10.08M17.9 10.08L19.28 5.89M17.9 10.08L21.48 12.66M13.82 14.51L15.64 17.02M15.64 17.02L20.06 17.03M15.64 17.02L14.3 21.22M10.18 14.51L8.36 17.02M8.36 17.02L9.7 21.22M8.36 17.02L3.94 17.03M9.05 11.04L6.1 10.08M6.1 10.08L2.52 12.66M6.1 10.08L4.72 5.89'/%3E%3C/svg%3E")}
+#rmenu a[href="#treninzi"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='13.5' r='7.5'/%3E%3Cpath d='M12 13.5V9M9.5 2.5h5M12 2.5V6'/%3E%3C/svg%3E")}
+#rmenu a[href="#tablica"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20v-7M12 20V5M19 20V9'/%3E%3C/svg%3E")}
+#rmenu a:hover::before,#rmenu a:focus-visible::before{background-color:var(--accent)}
+.navbtn[aria-expanded="true"]{background:rgba(255,42,54,.2);box-shadow:inset 0 -3px 0 var(--accent),0 0 18px rgba(255,42,54,.35)}
+.em{font-weight:900}
+.bar{background:rgba(11,37,89,.92);backdrop-filter:blur(8px)}
+.bar::after{background:linear-gradient(90deg,#8fb8ff,var(--accent));box-shadow:0 0 12px rgba(255,42,54,.8)}
+.head::after{box-shadow:0 0 14px rgba(255,42,54,.55)}
+.card{border-color:rgba(60,120,230,.32);border-top:3px solid #3d86f0;box-shadow:0 0 0 1px rgba(60,120,230,.12),0 10px 26px rgba(0,0,0,.35)}
+.card:hover,.rv.in.card:hover{box-shadow:0 0 30px rgba(45,116,221,.5),0 14px 30px rgba(0,0,0,.4)}
+.row{border-color:rgba(60,120,230,.3)}
+.row:hover{box-shadow:0 0 24px rgba(255,42,54,.35)}
+.next{box-shadow:0 0 36px rgba(255,42,54,.35),0 18px 40px rgba(0,0,0,.4)}
+button:not([aria-pressed]):not(.navbtn):not(.alt):not(.del),.btn{box-shadow:0 0 20px rgba(255,42,54,.55)}
+.chips button[aria-pressed="true"]{box-shadow:0 0 16px rgba(45,116,221,.7)}
+footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6%,#2d74dd 66.6%);box-shadow:0 -10px 40px rgba(45,116,221,.25)}
+@keyframes crestGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(80,150,255,.45)) drop-shadow(0 0 2px rgba(255,42,54,.25))}50%{filter:drop-shadow(0 0 20px rgba(110,170,255,.95)) drop-shadow(0 0 12px rgba(255,42,54,.6))}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-12px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes itemIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hero .crest,.hero::before{transform:none}}
 </style>
 </head>
 <body>
@@ -162,8 +252,8 @@ footer p{margin:2px 0;overflow-wrap:anywhere}
 <div class="hero"><div class="wrap">
   <div>
     <span class="crest" role="img" aria-label="Grb NK Desinec"></span>
-    <h1>Nogometni klub Desinec</h1>
-    <p>Obavijesti, termini treninga, utakmice, upisi u klub i uplata članarine na jednom mjestu.</p>
+    <h1>Nogometni klub <span class="hl">Desinec</span></h1>
+    <p>Obavijesti, <b class="em">termini treninga</b>, <b class="em">utakmice</b>, <b class="em">upisi u klub</b> i <b class="em">uplata članarine</b> na jednom mjestu.</p>
   </div>
   <div class="next" id="next" aria-live="polite"></div>
 </div></div>
@@ -561,6 +651,28 @@ window.addEventListener("hashchange",route);
 
 var yr=$("yr");if(yr)yr.textContent=new Date().getFullYear();
 fillContact();renderNews();renderMatches();renderTrainings();renderHome();renderPay();setupSignup();setupMenu();renderStandings();route();loadSheets();
+})();
+
+/* ===== animacije pri skrolanju ===== */
+(function(){
+var de=document.documentElement,bar=document.querySelector(".bar");
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var io=("IntersectionObserver" in window&&!rm)?new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target;clearTimeout(t._t);if(e.isIntersecting){t.style.setProperty("--d",t._d||"0ms");t.classList.add("in");t._t=setTimeout(function(){t.style.setProperty("--d","0ms")},1500)}else{t.style.setProperty("--d","0ms");t.classList.remove("in")}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
+if(!io)de.classList.add("no-io");
+var SEL=".hero .wrap>div>*:not(.crest),.next,.head,.card,.row,.tbl,.map,.chips,.note,footer .wrap>div";
+function scan(){
+ Array.prototype.forEach.call(document.querySelectorAll(".head h2"),function(h){if(h.children.length||h.dataset.hl)return;h.dataset.hl=1;var w=h.textContent.trim().split(" ");if(w.length<2)return;var last=w.pop();h.textContent=w.join(" ")+" ";var sp=document.createElement("span");sp.className="hl";sp.textContent=last;h.appendChild(sp)});
+ if(!io)return;
+ Array.prototype.forEach.call(document.querySelectorAll(SEL),function(n){if(n._rv)return;n._rv=1;
+  var i=Array.prototype.indexOf.call(n.parentNode.children,n);n._d=Math.min(i,6)*70+"ms";n.classList.add("rv");io.observe(n)})}
+var pend=false;function later(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;scan()})}
+var top=document.getElementById("top");if(top&&window.MutationObserver)new MutationObserver(later).observe(top,{childList:true,subtree:true});
+scan();window.addEventListener("hashchange",later);
+var tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;
+ var y=window.scrollY||0,m=de.scrollHeight-innerHeight;
+ de.style.setProperty("--sy",Math.min(y,700));de.style.setProperty("--p",m>0?Math.min(1,y/m):0);
+ if(bar)bar.classList.toggle("sc",y>8)})}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 })();
 </script>
 
