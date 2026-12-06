@@ -219,7 +219,7 @@ footer p{margin:2px 0;overflow-wrap:anywhere}
       </form>
       <div id="s-out" hidden style="margin-top:16px">
         <label for="s-text">Tekst prijave<textarea id="s-text" rows="7" readonly></textarea></label>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><span id="s-copy"></span><a class="btn" id="s-mail" href="#" hidden>Otvori e-mail</a></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn" id="s-mail" href="#" hidden>Pošalji Gmail aplikacijom</a><a class="btn" id="s-gmail" href="#" target="_blank" rel="noopener" hidden>Pošalji Gmailom u pregledniku</a></div>
         <p class="note" id="s-hint" style="margin-top:8px"></p>
       </div>
     </div>
@@ -243,8 +243,8 @@ footer p{margin:2px 0;overflow-wrap:anywhere}
         <label for="p-grp">Skupina<select id="p-grp"></select></label>
         <div class="f2">
           <label for="p-ime">Ime i prezime igrača<input id="p-ime" maxlength="30" autocomplete="off"></label>
-          <label for="p-mj">Mjesec<select id="p-mj"></select></label>
-        </div>
+          </div>
+        <div class="f2"><label for="p-mj">Mjesec<select id="p-mj"></select></label><label for="p-god">Godina<select id="p-god"></select></label></div>
         <label for="p-plat">Vaše ime kao platitelja (nije obavezno)<input id="p-plat" maxlength="30" autocomplete="name"></label>
       </form>
       <h3 style="margin-top:18px">Podaci za uplatu</h3>
@@ -331,7 +331,7 @@ var CLUB={
    [9,"2026-11-08","11:00",D,"NK Mladost Okić Klinča Sela","3:7"],[10,"2026-11-14","18:30","NK Bistra II",D,"3:0",true],[11,"2026-11-22","10:00",D,"NK Pušća","0:3"]]);
   return L})(),
  trainings:[],
- contact:{ground:"Zagrebačka ul. 16, 10450 Gornji Desinec",email:"",phone:""},
+ contact:{ground:"Zagrebačka ul. 16, 10450 Gornji Desinec",email:"herimer951@gmail.com",phone:""},
  pay:{name:"NK Desinec",addr:"Španjolska ulica 2",city:"10090 Zagreb",iban:"HR2823600003119028076",model:"HR99",ref:"2027",
   fees:"Početnici i mlađi uzrasti; 30\nPioniri i kadeti; 30\nJuniori i seniori; 30"}
 };
@@ -421,13 +421,15 @@ function renderHome(){var g=$("h-news");g.textContent="";var l=sortedNews().slic
 var CFG=CLUB.pay,payInit=false;
 function feeList(){return String(CFG.fees||"").split("\n").map(function(l){var p=l.split(";");var g=(p[0]||"").trim();var raw=(p[1]||"").trim();
  var n=parseFloat(raw.replace(",","."));return g?{g:g,raw:raw,amt:isFinite(n)&&n>0?n:null}:null}).filter(Boolean)}
-function opisText(){var ime=$("p-ime").value.trim();var mj=$("p-mj").value;return clean("Clanarina "+(ime||"igrac")+" "+mj,35)}
+function opisText(){var ime=$("p-ime").value.trim();var mj=$("p-mj").value+"/"+$("p-god").value;return clean("Clanarina "+(ime||"igrac")+" "+mj,35)}
 function renderPay(){
  var gs=$("p-grp"),ms=$("p-mj");
  if(!payInit){payInit=true;var d=new Date();
-  for(var i=0;i<12;i++){var x=new Date(d.getFullYear(),d.getMonth()+i,1);var v=String(x.getMonth()+1).padStart(2,"0")+"/"+x.getFullYear();var o=el("option",null,MJN[x.getMonth()]+" "+x.getFullYear());o.value=v;ms.appendChild(o)}
+  var ys=$("p-god");MJN.forEach(function(n,i){var o=el("option",null,n.charAt(0).toUpperCase()+n.slice(1));o.value=String(i+1).padStart(2,"0");ms.appendChild(o)});
+  for(var y=2027;y<=2040;y++){var oy=el("option",null,String(y));oy.value=String(y);ys.appendChild(oy)}
+  var cy=d.getFullYear();ms.value=cy<2027?"01":String(d.getMonth()+1).padStart(2,"0");ys.value=String(Math.min(2040,Math.max(2027,cy)));
   var fees0=feeList();fees0.forEach(function(f,i){var o=el("option",null,f.g+" – "+(f.amt?money(f.amt):"iznos nije upisan"));o.value=String(i);gs.appendChild(o)});
-  ["p-grp","p-ime","p-mj","p-plat"].forEach(function(id){$(id).addEventListener("input",renderPay);$(id).addEventListener("change",renderPay)})}
+  ["p-grp","p-ime","p-mj","p-god","p-plat"].forEach(function(id){$(id).addEventListener("input",renderPay);$(id).addEventListener("change",renderPay)})}
  var fees=feeList(),f=fees[Number(gs.value)||0];
  var p=$("pay");p.textContent="";
  var rows=[["Primatelj",CFG.name],["IBAN",CFG.iban],["Model i poziv na broj",(CFG.model||"HR99")+" "+(CFG.ref||"")],["Opis plaćanja",opisText()]];
@@ -458,10 +460,10 @@ function setupSignup(){
    "Kontakt: "+$("s-tel").value.trim()];
   var nap=$("s-nap").value.trim();if(nap)lines.push("Napomena: "+nap);
   var text=lines.join("\n");var ta=$("s-text");ta.value=text;$("s-out").hidden=false;
-  var cp=$("s-copy");cp.textContent="";var b=el("button",null,"Kopiraj prijavu");b.type="button";b.onclick=function(){copyText(text,b,ta);ta.select()};cp.appendChild(b);
+  
   var a=$("s-mail"),mail=CLUB.contact.email;
-  if(mail){a.href="mailto:"+mail+"?subject="+encodeURIComponent("Prijava za upis u NK Desinec")+"&body="+encodeURIComponent(text);a.hidden=false}else{a.hidden=true}
-  $("s-hint").textContent=mail?"Ako se e-mail ne otvori sam, kopirajte prijavu i pošaljite je na "+mail+".":"Kopirajte prijavu i pošaljite je klubu e-mailom ili porukom, ili je predajte treneru."}}
+  if(mail){a.href="mailto:"+mail+"?subject="+encodeURIComponent("Prijava za upis u NK Desinec")+"&body="+encodeURIComponent(text);a.hidden=false;var g=$("s-gmail");g.href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(mail)+"&su="+encodeURIComponent("Prijava za upis u NK Desinec")+"&body="+encodeURIComponent(text);g.hidden=false}else{a.hidden=true;$("s-gmail").hidden=true}
+  $("s-hint").textContent=mail?"Ako se poruka ne otvori sama, pošaljite prijavu ručno na "+mail+".":"Kopirajte prijavu i pošaljite je klubu e-mailom ili porukom, ili je predajte treneru."}}
 
 /* Stranice: svaka ima vlastiti link (#obavijesti, #utakmice...) */
 var VIEWS=["pocetna","obavijesti","utakmice","treninzi","upisi","clanarina","kontakt"];
