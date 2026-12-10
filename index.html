@@ -555,11 +555,17 @@ function renderNews(){var g=$("news");g.textContent="";var l=sortedNews();
  var more=$("news-more");if(!more){more=el("div");more.id="news-more";more.style.cssText="text-align:center;margin-top:24px";g.parentNode.insertBefore(more,g.nextSibling)}
  more.textContent="";
  if(!l.length){g.appendChild(el("p","note","Trenutno nema obavijesti. Pratite nas i na Facebooku."));return}
- var shown=0,STEP=10;
+ var shown=0,STEP=12;
  function add(){l.slice(shown,shown+STEP).forEach(function(n){g.appendChild(newsCard(n,true))});shown=Math.min(l.length,shown+STEP)}
- add();
- if(l.length>shown){var b=el("button",null,"Očitaj više obavijesti");b.type="button";
-  b.onclick=function(){add();if(shown>=l.length)more.textContent=""};more.appendChild(b)}}
+ function sync(focus){more.textContent="";if(l.length<=STEP)return;
+  var all=shown>=l.length;var b=el("button",null,all?"Prikaži manje obavijesti":"Prikaži više obavijesti");b.type="button";
+  b.onclick=function(){
+   if(!all){add();sync(true);return}
+   g.textContent="";shown=0;add();sync(true);
+   var bar=document.querySelector(".bar");
+   window.scrollTo(0,Math.max(0,$("obavijesti").getBoundingClientRect().top+window.pageYOffset-(bar?bar.offsetHeight:0)-12))};
+  more.appendChild(b);if(focus)b.focus({preventScroll:true})}
+ add();sync()}
 
 /* Utakmice */
 var ageFilter="Sve";
