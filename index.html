@@ -552,8 +552,14 @@ function sortedNews(){return CLUB.news.slice().sort(function(a,b){return (b.date
 function newsCard(n,full){var c=el("article","card");c.appendChild(el("span","tag",fmtLong(n.date)));c.appendChild(el("h3",null,n.title));
  var b=n.body||"";c.appendChild(el("p",null,(full||b.length<=160)?b:b.slice(0,157)+"…"));return c}
 function renderNews(){var g=$("news");g.textContent="";var l=sortedNews();
+ var more=$("news-more");if(!more){more=el("div");more.id="news-more";more.style.cssText="text-align:center;margin-top:24px";g.parentNode.insertBefore(more,g.nextSibling)}
+ more.textContent="";
  if(!l.length){g.appendChild(el("p","note","Trenutno nema obavijesti. Pratite nas i na Facebooku."));return}
- l.forEach(function(n){g.appendChild(newsCard(n,true))})}
+ var shown=0,STEP=10;
+ function add(){l.slice(shown,shown+STEP).forEach(function(n){g.appendChild(newsCard(n,true))});shown=Math.min(l.length,shown+STEP)}
+ add();
+ if(l.length>shown){var b=el("button",null,"Očitaj više obavijesti");b.type="button";
+  b.onclick=function(){add();if(shown>=l.length)more.textContent=""};more.appendChild(b)}}
 
 /* Utakmice */
 var ageFilter="Sve";
