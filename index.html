@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NK Desinec – Nogometni klub Desinec</title>
+<meta name="claude:search" content="Web stranica nogometnog kluba NK Desinec. Prikazuje obavijesti, raspored utakmica, termine treninga, tablicu, galeriju fotografija i videa, povijest kluba i sponzore te sadrži obrasce za upis u klub i podatke za uplatu članarine. Plavi dizajn s crveno-bijelim šahovnicom kao na grbu; sličan stranicama malih nogometnih klubova.">
 <meta name="description" content="Službena stranica NK Desinec: obavijesti, raspored utakmica, termini treninga, upisi u klub i uplata članarine.">
 <meta name="theme-color" content="#1f57ad">
 <meta property="og:title" content="NK Desinec – Nogometni klub Desinec">
@@ -192,11 +193,12 @@ h1,h2{text-shadow:0 0 34px rgba(60,130,240,.32)}
 h3,.brand,nav a,.tag,.row .d,.score{text-shadow:none}
 p,.mi,.m{text-shadow:none}
 .hero{background-image:repeating-linear-gradient(90deg,transparent 0 78px,rgba(255,255,255,.04) 78px 156px),radial-gradient(600px 380px at 20% 30%,rgba(60,130,255,.35),transparent 65%),linear-gradient(135deg,#071a43 0%,#0f3277 55%,#1a56b8 100%)}
-.hero::after{background:repeating-conic-gradient(#ff2a36 0 25%,#c9dcff 0 50%) 0 0/32px 32px}
+.hero::after{background:repeating-conic-gradient(#ff2a36 0 25%,#fff 0 50%) 0 0/32px 32px}
 .hero h1{font-weight:900;font-size:clamp(2rem,8.4vw,4.4rem)}
 .hero p{font-weight:700;font-size:1.15rem}
 .hl,.em{animation:none;text-shadow:0 0 14px rgba(255,42,54,.3)}
-.hero .crest,.brand .crest{animation:crestGlow 3.4s ease-in-out infinite}
+.hero .crest{filter:drop-shadow(0 0 6px rgba(80,150,255,.45)) drop-shadow(0 0 2px rgba(255,42,54,.25));animation:crestBeat 2.8s ease-in-out infinite}
+.brand .crest{animation:none;filter:none}
 #rmenu{min-width:240px;padding:8px;border-radius:14px;border:1px solid rgba(90,150,255,.45);background:linear-gradient(160deg,rgba(20,52,116,.97),rgba(8,24,62,.97));backdrop-filter:blur(12px);box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 34px rgba(45,116,221,.35);overflow:hidden;gap:4px;transform-origin:20% 0}
 #rmenu::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),#3d86f0)}
 #rmenu:not([hidden]){animation:menuIn .32s cubic-bezier(.2,.9,.25,1.1)}
@@ -230,6 +232,28 @@ button:not([aria-pressed]):not(.navbtn):not(.alt):not(.del),.btn{box-shadow:0 0 
 .chips button[aria-pressed="true"]{box-shadow:0 0 16px rgba(45,116,221,.7)}
 footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6%,#2d74dd 66.6%);box-shadow:0 -10px 40px rgba(45,116,221,.25)}
 @keyframes crestGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(80,150,255,.45)) drop-shadow(0 0 2px rgba(255,42,54,.25))}50%{filter:drop-shadow(0 0 20px rgba(110,170,255,.95)) drop-shadow(0 0 12px rgba(255,42,54,.6))}}
+/* Galerija */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.gi{position:relative;display:block;width:100%;padding:0;font:inherit;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);cursor:pointer;aspect-ratio:4/3;text-align:left;color:#fff}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.gi:hover img,.gi:focus-visible img{transform:scale(1.06)}
+.gi .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(5,12,30,.88));font-size:.86rem;font-weight:700;line-height:1.25}
+.gi .cap small{display:block;font-weight:500;opacity:.8;font-size:.76rem}
+.gi .play{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(10,20,45,.65);border:2px solid #fff;display:grid;place-items:center}
+.gi .play::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(4,9,22,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(56px + env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.lb-m{width:100%;max-width:1000px;display:flex;justify-content:center;align-items:center;min-height:0}
+.lb-m img,.lb-m video{max-width:100%;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);border-radius:6px;object-fit:contain}
+.lb-m iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#000}
+.lb-t{color:#fff;text-align:center;font-weight:700;max-width:800px}
+.lb-t small{display:block;font-weight:500;opacity:.75}
+.lb .note{color:#cfd8ea}
+.lb button{position:absolute;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb-x{top:max(10px,env(safe-area-inset-top,0px));right:12px}
+.lb-p{left:10px;top:50%;margin-top:-22px}
+.lb-n{right:10px;top:50%;margin-top:-22px}
+@keyframes crestBeat{0%{scale:1}10%{scale:1.08}20%{scale:1}32%{scale:1.05}45%,100%{scale:1}}
 @keyframes menuIn{from{opacity:0;transform:translateY(-12px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes itemIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 .head h2 a.hlink{color:inherit;font-size:inherit;font-weight:inherit;text-decoration:none}
@@ -269,7 +293,7 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
     <span class="crest" role="img" aria-label="Grb NK Desinec"></span>
     NK Desinec</a>
   <nav aria-label="Glavni izbornik">
-    <a href="#pocetna">Početna</a><a href="#obavijesti">Obavijesti</a><button type="button" class="navbtn" id="rbtn" aria-haspopup="true" aria-expanded="false" aria-controls="rmenu">Raspored <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#upisi">Upisi</a><a href="#clanarina">Članarina</a><a href="#kontakt">Kontakt</a>
+    <a href="#pocetna">Početna</a><a href="#obavijesti">Obavijesti</a><button type="button" class="navbtn" id="rbtn" aria-haspopup="true" aria-expanded="false" aria-controls="rmenu">Raspored <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#galerija">Galerija</a><a href="#upisi">Upisi</a><a href="#clanarina">Članarina</a><a href="#kontakt">Kontakt</a>
   </nav>
 </div>
 <div id="rmenu" role="menu" aria-label="Raspored" hidden><a role="menuitem" href="#utakmice">Utakmice</a><a role="menuitem" href="#treninzi">Treninzi</a><a role="menuitem" href="#tablica">Tablica</a></div></header>
@@ -349,6 +373,15 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
 </section>
 </div>
 </div>
+<div class="view" data-view="galerija">
+<div class="wrap">
+<section id="galerija">
+  <div class="head"><h2>Galerija</h2><p>Fotografije i video s utakmica i događanja</p></div>
+  <div class="chips" id="gal-chips" role="group" aria-label="Vrsta sadržaja" hidden></div>
+  <div class="gal" id="gal"></div>
+</section>
+</div>
+</div>
 <div class="view" data-view="upisi">
 <div class="wrap">
 <section id="upisi">
@@ -358,7 +391,7 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
       <form id="signup" autocomplete="on">
         <div class="f2">
           <label for="s-ime">Ime i prezime igrača<input id="s-ime" required></label>
-          <label for="s-god">Godina rođenja<input id="s-god" type="number" min="1970" max="2022" inputmode="numeric" required></label>
+          <label for="s-god">Godina rođenja<select id="s-god" required></select></label>
         </div>
         <div class="f2">
           <label for="s-rod">Ime roditelja / skrbnika<input id="s-rod"></label>
@@ -392,7 +425,7 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
   <div class="two">
     <div class="card">
       <form id="payform" onsubmit="return false">
-        <label for="p-grp">Skupina<select id="p-grp"></select></label>
+        <label for="p-grp">Uzrast<select id="p-grp"></select></label>
         <div class="f2">
           <label for="p-ime">Ime i prezime igrača<input id="p-ime" maxlength="30" autocomplete="off"></label>
           </div>
@@ -404,7 +437,7 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
     </div>
     <div class="card" style="text-align:center">
       <h3>Barkod za uplatu</h3>
-      <p class="note" style="margin:6px 0 12px">U bankovnoj aplikaciji odaberite skeniranje barkoda (kao kod računa za struju) i usmjerite kameru ovdje.</p>
+      <p class="note" style="margin:6px 0 12px">U bankovnoj aplikaciji odaberite skeniranje barkoda i usmjerite kameru ovdje. Barkod će se prikazati kada odaberete uzrast igrača.</p>
       <canvas id="bc" width="10" height="10" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff" hidden></canvas>
       <div class="msg" id="bc-msg" role="status"></div>
       <p class="note">Ako barkod ne radi u vašoj banci, uplatite ručno prema podacima lijevo.</p>
@@ -443,11 +476,6 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
     <p>Desinec, Zagrebačka županija</p>
     <p>Igralište: <span class="ct-ground"></span></p>
   </div>
-  <div>
-    <p>E-mail: <span class="ct-email"></span></p>
-    <p>Telefon: <span class="ct-phone"></span></p>
-    <p><a href="https://www.facebook.com/nkdesinec/?locale=hr_HR" target="_blank" rel="noopener">Facebook stranica kluba</a></p>
-  </div>
 </div>
   <div style="flex-basis:100%;border-top:1px solid rgba(255,255,255,.2);padding-top:12px;opacity:.8;font-size:.85rem">© <span id="yr"></span> NK Desinec. Sva prava pridržana.</div>
 </div></footer>
@@ -464,7 +492,7 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
 var CLUB={
  team:"Desinec", /* dio imena po kojem se prepoznaje naš klub (doma/gosti) */
  /* Google tablica: zalijepite poveznice (File > Share > Publish to web > CSV) za svaki list. Ako je prazno, koriste se podaci ispod. */
- sheets:{news:"",trainings:"",matches:"",standings:""},
+ sheets:{news:"",trainings:"",matches:"",standings:"",gallery:""},
  ages:["Seniori","Juniori (U-19)","Kadeti (U-17)","Stariji pioniri (U-15)","Mlađi pioniri (U-13)","Limači (U-11)","Početnici (U-9)"],
  news:[],
  /* redak: [kolo, datum, sat, domaćin, gost, rezultat, bb(true = bez borbe)] */
@@ -486,6 +514,13 @@ var CLUB={
   return L})(),
  trainings:[],
  standings:[],
+ /* galerija: {type:"foto" ili "video", src (slika, YouTube poveznica ili .mp4), thumb (mala slika, nije obavezno), title, date, event}. Primjeri ispod su privremeni, obrišite ih. */
+ gallery:(function(){function ph(c){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="'+c+'"/><text x="200" y="175" font-size="90" text-anchor="middle">⚽</text></svg>')}
+  return [
+   {type:'foto',src:ph('#1f57ad'),title:'Primjer fotografije',date:'2026-11-22',event:'NK Desinec – NK Kupinec'},
+   {type:'foto',src:ph('#a3261a'),title:'Primjer fotografije',date:'2026-10-18',event:'NK Desinec – NK BSK Brdovec'},
+   {type:'video',src:'',thumb:ph('#12306a'),title:'Primjer videa',date:'2026-09-20',event:'NK Desinec – NK Krašić'},
+   {type:'foto',src:ph('#2e7d32'),title:'Primjer fotografije',date:'2026-09-05',event:'Početak sezone'}]})(),
  contact:{ground:"Zagrebačka ul. 16, 10450 Gornji Desinec",email:"herimer951@gmail.com",phone:""},
  pay:{name:"NK Desinec",addr:"Španjolska ulica 2",city:"10090 Zagreb",iban:"HR2823600003119028076",model:"HR99",ref:"2027",
   fees:"Početnici i mlađi uzrasti; 30\nPioniri i kadeti; 30\nJuniori i seniori; 30"}
@@ -576,17 +611,17 @@ function renderHome(){var g=$("h-news");g.textContent="";var l=sortedNews().slic
 var CFG=CLUB.pay,payInit=false;
 function feeList(){return String(CFG.fees||"").split("\n").map(function(l){var p=l.split(";");var g=(p[0]||"").trim();var raw=(p[1]||"").trim();
  var n=parseFloat(raw.replace(",","."));return g?{g:g,raw:raw,amt:isFinite(n)&&n>0?n:null}:null}).filter(Boolean)}
-function opisText(){var ime=$("p-ime").value.trim();var mj=$("p-mj").value+"/"+$("p-god").value;return clean("Clanarina "+(ime||"igrac")+" "+mj,35)}
+function opisText(){var ime=$("p-ime").value.trim();var mv=$("p-mj").value,gv=$("p-god").value;var mj=(mv&&gv)?mv+"/"+gv:"";return clean(("Clanarina "+(ime||"igrac")+" "+mj).trim(),35)}
 function renderPay(){
  var gs=$("p-grp"),ms=$("p-mj");
  var pl=$("price-list");if(pl){pl.textContent="";feeList().forEach(function(x){var tr=el("tr");tr.appendChild(el("td",null,x.g));tr.appendChild(el("td","n x",x.amt?money(x.amt):"iznos nije upisan"));pl.appendChild(tr)})}
  if(!payInit){payInit=true;var d=new Date();
-  var ys=$("p-god");MJN.forEach(function(n,i){var o=el("option",null,n.charAt(0).toUpperCase()+n.slice(1));o.value=String(i+1).padStart(2,"0");ms.appendChild(o)});
+  var ys=$("p-god");var om=el("option",null,"Odaberite mjesec");om.value="";ms.appendChild(om);var og=el("option",null,"Odaberite godinu");og.value="";ys.appendChild(og);MJN.forEach(function(n,i){var o=el("option",null,n.charAt(0).toUpperCase()+n.slice(1));o.value=String(i+1).padStart(2,"0");ms.appendChild(o)});
   for(var y=2027;y<=2040;y++){var oy=el("option",null,String(y));oy.value=String(y);ys.appendChild(oy)}
-  var cy=d.getFullYear();ms.value=cy<2027?"01":String(d.getMonth()+1).padStart(2,"0");ys.value=String(Math.min(2040,Math.max(2027,cy)));
-  var fees0=feeList();fees0.forEach(function(f,i){var o=el("option",null,f.g+" – "+(f.amt?money(f.amt):"iznos nije upisan"));o.value=String(i);gs.appendChild(o)});
+  ms.value="";ys.value="";
+  var og2=el("option",null,"Odaberite uzrast");og2.value="";gs.appendChild(og2);var fees0=feeList();fees0.forEach(function(f,i){var o=el("option",null,f.g+" – "+(f.amt?money(f.amt):"iznos nije upisan"));o.value=String(i);gs.appendChild(o)});
   ["p-grp","p-ime","p-mj","p-god","p-plat"].forEach(function(id){$(id).addEventListener("input",renderPay);$(id).addEventListener("change",renderPay)})}
- var fees=feeList(),f=fees[Number(gs.value)||0];
+ var fees=feeList(),f=gs.value===""?null:fees[Number(gs.value)||0];
  var p=$("pay");p.textContent="";
  var rows=[["Primatelj",CFG.name],["IBAN",CFG.iban],["Model i poziv na broj",(CFG.model||"HR99")+" "+(CFG.ref||"")],["Opis plaćanja",opisText()]];
  if(f&&f.amt)rows.splice(1,0,["Iznos",money(f.amt)]);
@@ -595,6 +630,7 @@ function renderPay(){
 function drawBarcode(f){
  var c=$("bc"),m=$("bc-msg");c.hidden=true;m.className="msg";m.textContent="";
  if(!ibanOk(CFG.iban)){m.textContent="Barkod trenutno nije dostupan. Uplatite prema podacima lijevo.";return}
+ if($("p-grp").value===""){m.textContent="Odaberite uzrast za prikaz barkoda.";return}
  if(!f||!f.amt){m.textContent="Barkod trenutno nije dostupan. Uplatite prema podacima lijevo.";return}
  if(!window.bwipjs){m.className="msg err";m.textContent="Barkod se ne može prikazati. Uplatite ručno prema podacima.";return}
  var model=/^HR\d\d$/.test(String(CFG.model||"").toUpperCase())?CFG.model.toUpperCase():"HR99";
@@ -640,8 +676,9 @@ function loadSheets(){var S=CLUB.sheets||{};
  function go(key,map,done){if(!S[key]||typeof fetch!=="function")return;
   fetch(S[key],{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})
   .then(function(t){CLUB[key]=toObjs(parseCSV(t)).map(map).filter(Boolean);done()}).catch(function(){})}
+ go('gallery',function(r){var u=httpsOnly(r.poveznica||r.link);return u?{type:/^(video|film)/i.test(r.vrsta||'')?'video':'foto',src:u,thumb:httpsOnly(r['mala slika']),title:r.naslov||'',date:normDate(r.datum),event:r.dogadaj||''}:null},renderGallery);
  go("standings",function(r){return r.klub?{age:r.uzrast,comp:r.natjecanje,pos:r.mjesto,club:r.klub,p:r.utakmice,w:r.pobjede,d:r.nerijeseno,l:r.porazi,goals:r.golovi,pts:r.bodovi}:null},renderStandings);
- go("news",function(r){return r.naslov?{title:r.naslov,date:normDate(r.datum),body:r.tekst||""}:null},function(){renderNews();renderHome()});
+ go("news",function(r){return (r.naslov&&(r.objavi===undefined||/^(da|true|1|x|objavi)$/i.test(String(r.objavi).trim())))?{title:r.naslov,date:normDate(r.datum),body:r.tekst||""}:null},function(){renderNews();renderHome()});
  go("trainings",function(r){return r.skupina?{grp:r.skupina,day:r.dan||"",time:r.vrijeme||"",place:r.mjesto||""}:null},renderTrainings);
  go("matches",function(r){return (r.domacin&&r.gost)?{age:r.uzrast,comp:r.natjecanje,round:r.kolo,date:normDate(r.datum),time:normTime(r.sat),home:r.domacin,away:r.gost,result:(r.rezultat||"").replace(/\s+/g,""),bb:/^(da|bb|1|true)$/i.test(r.bb||""),homeCrest:httpsOnly(r["grb domacina"]),awayCrest:httpsOnly(r["grb gosta"])}:null},function(){renderMatches();renderHome()})}
 
@@ -662,6 +699,44 @@ function setupMenu(){var b=$("rbtn"),m=$("rmenu");
  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
  window.addEventListener("resize",closeMenu);window.addEventListener("scroll",closeMenu,{passive:true})}
 
+/* Galerija: fotografije i video */
+var galType='',lb=null,lbList=[],lbI=0,lbFrom=null;
+function ytId(u){var m=String(u||'').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);return m?m[1]:''}
+function galThumb(x){if(x.thumb)return x.thumb;if(x.type==='video'){var id=ytId(x.src);return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':''}return x.src}
+function renderGallery(){var c=$('gal-chips'),g=$('gal');if(!c||!g)return;c.textContent='';g.textContent='';
+ var all=CLUB.gallery||[];
+ if(!all.length){c.hidden=true;g.className='';g.appendChild(el('p','note','Fotografije i video uskoro.'));return}
+ g.className='gal';
+ var types=[['','Sve'],['foto','Fotografije'],['video','Video']].filter(function(t){return !t[0]||all.some(function(x){return x.type===t[0]})});
+ if(types.length<3){galType='';c.hidden=true}else{c.hidden=false;types.forEach(function(t){var b=el('button',null,t[1]);b.type='button';b.setAttribute('aria-pressed',String(t[0]===galType));b.onclick=function(){galType=t[0];renderGallery()};c.appendChild(b)})}
+ var list=all.filter(function(x){return !galType||x.type===galType}).sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))});
+ list.forEach(function(x,i){var b=el('button','gi');b.type='button';b.setAttribute('aria-label',(x.type==='video'?'Video: ':'Fotografija: ')+(x.title||x.event||''));
+  var th=galThumb(x);if(th){var im=el('img');im.src=th;im.alt='';im.loading='lazy';b.appendChild(im)}
+  if(x.type==='video')b.appendChild(el('span','play'));
+  if(x.title||x.event){var cp=el('span','cap',x.title||x.event);if(x.title&&x.event)cp.appendChild(el('small',null,x.event));b.appendChild(cp)}
+  b.onclick=function(){openLb(list,i,b)};g.appendChild(b)})}
+function lbShow(){var x=lbList[lbI],m=lb.querySelector('.lb-m'),t=lb.querySelector('.lb-t');m.textContent='';
+ if(x.type==='video'){var id=ytId(x.src);
+  if(id){var f=el('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';f.title=x.title||'Video';f.allow='accelerometer; encrypted-media; picture-in-picture';f.allowFullscreen=true;m.appendChild(f)}
+  else if(/\.(mp4|webm|ogg)(\?|#|$)/i.test(x.src||'')){var v=el('video');v.src=x.src;v.controls=true;v.autoplay=true;v.playsInline=true;m.appendChild(v)}
+  else if(x.src){var a=el('a','btn','Otvori video');a.href=x.src;a.target='_blank';a.rel='noopener';m.appendChild(a)}
+  else m.appendChild(el('p','note','Video će uskoro biti dostupan.'))}
+ else{var im=el('img');im.src=x.src;im.alt=x.title||'';m.appendChild(im)}
+ t.textContent='';if(x.title)t.appendChild(document.createTextNode(x.title));if(x.event)t.appendChild(el('small',null,x.event));
+ lb.querySelector('.lb-p').hidden=lb.querySelector('.lb-n').hidden=lbList.length<2}
+function openLb(list,i,from){lbList=list;lbI=i;lbFrom=from;
+ if(!lb){lb=el('div','lb');lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Galerija');
+  lb.innerHTML='<button type="button" class="lb-x" aria-label="Zatvori">✕</button><button type="button" class="lb-p" aria-label="Prethodno">‹</button><button type="button" class="lb-n" aria-label="Sljedeće">›</button><div class="lb-m"></div><div class="lb-t"></div>';
+  document.body.appendChild(lb);
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-m'))closeLb()});
+  lb.querySelector('.lb-x').onclick=closeLb;
+  lb.querySelector('.lb-p').onclick=function(){lbI=(lbI-1+lbList.length)%lbList.length;lbShow()};
+  lb.querySelector('.lb-n').onclick=function(){lbI=(lbI+1)%lbList.length;lbShow()};
+  document.addEventListener('keydown',function(e){if(!lb||lb.hidden)return;if(e.key==='Escape')closeLb();else if(lbList.length>1&&e.key==='ArrowLeft')lb.querySelector('.lb-p').click();else if(lbList.length>1&&e.key==='ArrowRight')lb.querySelector('.lb-n').click()});
+  window.addEventListener('hashchange',closeLb)}
+ lb.hidden=false;document.body.style.overflow='hidden';lbShow();lb.querySelector('.lb-x').focus()}
+function closeLb(){if(!lb||lb.hidden)return;lb.hidden=true;lb.querySelector('.lb-m').textContent='';document.body.style.overflow='';if(lbFrom&&lbFrom.focus)lbFrom.focus()}
+
 /* Tablica po uzrastima */
 var tblAge="";
 function renderStandings(){var c=$("tbl-chips"),w=$("tbl-wrap");c.textContent="";w.textContent="";
@@ -680,7 +755,7 @@ function renderStandings(){var c=$("tbl-chips"),w=$("tbl-wrap");c.textContent=""
    [[x.pos,"n"],[x.club,""],[x.p,"n"],[x.w,"n"],[x.d,"n"],[x.l,"n"],[x.goals,"n"],[x.pts,"n"]].forEach(function(v){tr.appendChild(el("td",v[1],v[0]==null?"":v[0]))});tb.appendChild(tr)});
   t.appendChild(tb);box.appendChild(t);w.appendChild(box)})}
 
-var VIEWS=["pocetna","obavijesti","utakmice","treninzi","tablica","upisi","clanarina","kontakt"];
+var VIEWS=["pocetna","obavijesti","utakmice","treninzi","tablica","galerija","upisi","clanarina","kontakt"];
 function route(){var n=(location.hash||"").slice(1);if(VIEWS.indexOf(n)<0)n="pocetna";
  Array.prototype.forEach.call(document.querySelectorAll(".view"),function(v){v.hidden=v.getAttribute("data-view")!==n});
  Array.prototype.forEach.call(document.querySelectorAll("nav a,#rmenu a"),function(a){if(a.getAttribute("href")==="#"+n)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -689,7 +764,7 @@ function route(){var n=(location.hash||"").slice(1);if(VIEWS.indexOf(n)<0)n="poc
 window.addEventListener("hashchange",route);
 
 var yr=$("yr");if(yr)yr.textContent=new Date().getFullYear();
-fillContact();renderNews();renderMatches();renderTrainings();renderHome();renderPay();setupSignup();setupMenu();renderStandings();route();loadSheets();
+fillContact();renderNews();renderMatches();renderTrainings();renderHome();renderPay();setupSignup();setupMenu();renderStandings();renderGallery();route();loadSheets();
 })();
 
 /* ===== animacije pri skrolanju ===== */
@@ -748,7 +823,8 @@ function enhance(sel){
  sel.addEventListener("change",build);
  if(window.MutationObserver)new MutationObserver(build).observe(sel,{childList:true});
  build()}
-Array.prototype.forEach.call(document.querySelectorAll("#payform select"),enhance);
+(function(){var sg=document.getElementById("s-god");if(sg&&!sg.options.length){var o0=document.createElement("option");o0.value="";o0.textContent="Odaberite godinu";sg.appendChild(o0);for(var y=2022;y>=1970;y--){var oy=document.createElement("option");oy.value=String(y);oy.textContent=String(y);sg.appendChild(oy)}}})();
+Array.prototype.forEach.call(document.querySelectorAll("#payform select,#signup select"),enhance);
 })();
 </script>
 
