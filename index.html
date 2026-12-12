@@ -882,11 +882,14 @@ var CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vSdq1rmtCH8h_kYzMmtF59c
 var AGES=["Seniori","Juniori (U-19)","Kadeti (U-17)","Stariji pioniri (U-15)","Mlađi pioniri (U-13)","Limači (U-11)","Početnici (U-9)"];
 var links={},sel=AGES[0],c=document.getElementById("tbl-chips"),w=document.getElementById("tbl-wrap");
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function render(){c.textContent="";w.textContent="";c.hidden=false;w.className="grid";
- AGES.forEach(function(a){var b=el("button",null,a);b.type="button";b.setAttribute("aria-pressed",String(a===sel));b.onclick=function(){sel=a;render();c.querySelector('[aria-pressed="true"]').focus({preventScroll:true})};c.appendChild(b)});
+function render(){c.textContent="";w.textContent="";
+ var have=AGES.filter(function(a){return links[a]});
+ if(!have.length){c.hidden=true;w.className="";w.appendChild(el("p","note","Tablice će biti objavljene."));return}
+ if(have.indexOf(sel)<0)sel=have[0];
+ c.hidden=have.length<2;w.className="grid";
+ have.forEach(function(a){var b=el("button",null,a);b.type="button";b.setAttribute("aria-pressed",String(a===sel));b.onclick=function(){sel=a;render();c.querySelector('[aria-pressed="true"]').focus({preventScroll:true})};c.appendChild(b)});
  var k=el("article","card");k.appendChild(el("h3",null,sel));
- if(links[sel]){var x=el("a","btn","Otvori tablicu");x.href=links[sel];x.target="_blank";x.rel="noopener";k.appendChild(x)}
- else k.appendChild(el("p","note","Poveznica na tablicu bit će uskoro dodana."));
+ var x=el("a","btn","Otvori tablicu");x.href=links[sel];x.target="_blank";x.rel="noopener";k.appendChild(x);
  w.appendChild(k)}
 function parse(t){var rows=[],row=[],f="",q=false,i,ch;
  for(i=0;i<t.length;i++){ch=t[i];
