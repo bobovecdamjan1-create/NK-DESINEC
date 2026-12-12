@@ -284,6 +284,8 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
 .cs-list li.sel{background:rgba(45,116,221,.3);box-shadow:inset 3px 0 0 var(--accent)}
 .cs-list li.sel::after{content:"\2713";margin-left:auto;color:#ff6a72;font-weight:900}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hero .crest,.hero::before{transform:none}}
+.tr-time{font-family:var(--f-display);font-weight:700;font-size:1.65rem;line-height:1.15;margin:6px 0 8px;white-space:nowrap}
+.tr-place{color:var(--muted);font-size:.95rem}
 </style>
 </head>
 <body>
@@ -358,7 +360,8 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
 <div class="wrap">
 <section id="treninzi">
   <div class="head"><h2>Termini treninga</h2><p>Po uzrasnim skupinama</p></div>
-  <div class="tbl"><table><thead><tr><th>Skupina</th><th>Dan</th><th>Vrijeme</th><th>Mjesto</th></tr></thead><tbody id="trainings"></tbody></table></div>
+  <div class="chips" id="tr-chips" role="group" aria-label="Uzrast" hidden></div>
+  <div id="trainings"></div>
   <p class="note">Termini se mogu promijeniti zbog vremena ili utakmica. Provjerite obavijesti.</p>
 </section>
 </div>
@@ -492,7 +495,7 @@ footer{background-image:linear-gradient(90deg,#ff2a36 0 33.3%,#c9dcff 33.3% 66.6
 var CLUB={
  team:"Desinec", /* dio imena po kojem se prepoznaje naš klub (doma/gosti) */
  /* Google tablica: zalijepite poveznice (File > Share > Publish to web > CSV) za svaki list. Ako je prazno, koriste se podaci ispod. */
- sheets:{news:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSdq1rmtCH8h_kYzMmtF59cu2ui3dj8Q9CnCYGE6CabMjKnPT_b_ly75Kic52IcaElzeOP-QArDmTc5/pub?gid=37361709&single=true&output=csv",trainings:"",matches:"",standings:"",gallery:""},
+ sheets:{news:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSdq1rmtCH8h_kYzMmtF59cu2ui3dj8Q9CnCYGE6CabMjKnPT_b_ly75Kic52IcaElzeOP-QArDmTc5/pub?gid=37361709&single=true&output=csv",trainings:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSdq1rmtCH8h_kYzMmtF59cu2ui3dj8Q9CnCYGE6CabMjKnPT_b_ly75Kic52IcaElzeOP-QArDmTc5/pub?gid=1277916821&single=true&output=csv",matches:"",standings:"",gallery:""},
  ages:["Seniori","Juniori (U-19)","Kadeti (U-17)","Stariji pioniri (U-15)","Mlađi pioniri (U-13)","Limači (U-11)","Početnici (U-9)"],
  news:[],
  /* redak: [kolo, datum, sat, domaćin, gost, rezultat, bb(true = bez borbe)] */
@@ -625,9 +628,24 @@ function renderNext(up){var n=$("next");n.textContent="";n.appendChild(el("small
  n.appendChild(el("div","meta",d.b+", "+fmtLong(m.date)+(m.time?" u "+m.time:"")+(m.place?" · "+m.place:"")));n.appendChild(all)}
 
 /* Treninzi */
-function renderTrainings(){var t=$("trainings");t.textContent="";
- if(!CLUB.trainings.length){var tr=el("tr");var td=el("td","note","Termini treninga bit će objavljeni.");td.colSpan=4;tr.appendChild(td);t.appendChild(tr);return}
- CLUB.trainings.forEach(function(x){var tr=el("tr");tr.appendChild(el("td",null,x.grp));tr.appendChild(el("td",null,x.day));tr.appendChild(el("td","x",x.time));tr.appendChild(el("td",null,x.place));t.appendChild(tr)})}
+function sortedTrainings(){var days=["ponedjeljak","utorak","srijeda","cetvrtak","petak","subota","nedjelja"],ag=CLUB.ages.map(hdr);
+ var k=function(x){var g=ag.indexOf(hdr(x.grp)),d=days.indexOf(hdr(x.day));return [g<0?99:g,d<0?99:d,normTime(x.time)]};
+ return CLUB.trainings.slice().sort(function(a,b){var p=k(a),q=k(b);
+  return (p[0]-q[0])||(p[0]===99?hdr(a.grp).localeCompare(hdr(b.grp)):0)||(p[1]-q[1])||p[2].localeCompare(q[2])})}
+var trAge="";
+function renderTrainings(){var c=$("tr-chips"),t=$("trainings");c.textContent="";t.textContent="";
+ var list=sortedTrainings(),groups=[];
+ list.forEach(function(x){if(!groups.some(function(g){return hdr(g)===hdr(x.grp)}))groups.push(x.grp)});
+ if(!groups.length){c.hidden=true;t.className="";t.appendChild(el("p","note","Termini treninga bit će objavljeni."));return}
+ if(!groups.some(function(g){return hdr(g)===hdr(trAge)}))trAge=groups[0];
+ c.hidden=groups.length<2;
+ groups.forEach(function(a){var b=el("button",null,a);b.type="button";b.setAttribute("aria-pressed",String(hdr(a)===hdr(trAge)));b.onclick=function(){trAge=a;renderTrainings()};c.appendChild(b)});
+ t.className="grid";
+ list.filter(function(x){return hdr(x.grp)===hdr(trAge)}).forEach(function(x){var k=el("article","card");
+  if(x.day)k.appendChild(el("span","tag",x.day));
+  if(x.time)k.appendChild(el("h3","tr-time",x.time));
+  if(x.place)k.appendChild(el("p","tr-place",x.place));
+  t.appendChild(k)})}
 
 /* Početna */
 function renderHome(){var g=$("h-news");g.textContent="";var l=sortedNews().slice(0,3);
@@ -707,7 +725,7 @@ function loadSheets(){var S=CLUB.sheets||{};
  go('gallery',function(r){var u=httpsOnly(r.poveznica||r.link);return u?{type:/^(video|film)/i.test(r.vrsta||'')?'video':'foto',src:u,thumb:httpsOnly(r['mala slika']),title:r.naslov||'',date:normDate(r.datum),event:r.dogadaj||''}:null},renderGallery);
  go("standings",function(r){return r.klub?{age:r.uzrast,comp:r.natjecanje,pos:r.mjesto,club:r.klub,p:r.utakmice,w:r.pobjede,d:r.nerijeseno,l:r.porazi,goals:r.golovi,pts:r.bodovi}:null},renderStandings);
  go("news",function(r){return (r.naslov&&(r.objavi===undefined||/^(da|true|1|x|objavi)$/i.test(String(r.objavi).trim())))?{title:r.naslov,date:normDate(r.datum),body:r.tekst||"",at:publishAt(r["vrijeme objave"]||r.vrijeme)}:null},function(){renderNews();renderHome();armNews()});
- go("trainings",function(r){return r.skupina?{grp:r.skupina,day:r.dan||"",time:r.vrijeme||"",place:r.mjesto||""}:null},renderTrainings);
+ go("trainings",function(r){return (r.skupina&&!/^(ne|false|0)$/i.test(String(r.prikazi||"").trim()))?{grp:r.skupina,day:r.dan||"",time:r.vrijeme||"",place:r.mjesto||""}:null},renderTrainings);
  go("matches",function(r){return (r.domacin&&r.gost)?{age:r.uzrast,comp:r.natjecanje,round:r.kolo,date:normDate(r.datum),time:normTime(r.sat),home:r.domacin,away:r.gost,result:(r.rezultat||"").replace(/\s+/g,""),bb:/^(da|bb|1|true)$/i.test(r.bb||""),homeCrest:httpsOnly(r["grb domacina"]),awayCrest:httpsOnly(r["grb gosta"])}:null},function(){renderMatches();renderHome()})}
 
 /* Stranice: svaka ima vlastiti link (#obavijesti, #utakmice...) */
