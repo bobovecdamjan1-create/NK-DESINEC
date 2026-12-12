@@ -548,7 +548,23 @@ function fillContact(){["ground","email","phone"].forEach(function(k){Array.prot
  var v=CLUB.contact[k];n.textContent=v||"bit će objavljeno";if(!v)n.style.opacity=".75"})})}
 
 /* Obavijesti */
-function sortedNews(){return CLUB.news.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")})}
+function sortedNews(){return CLUB.news.filter(function(n){return n.at==null||n.at<=Date.now()}).sort(function(a,b){return (b.date||"").localeCompare(a.date||"")})}
+/* Zakazane obavijesti: stupac "Vrijeme objave". Prazno ili "Odmah" = odmah; npr. "15.12.2026. 18:00" = vrijeme Zagreba; nečitljiv zapis = skriveno */
+function zagrebMs(y,mo,d,h,mi){var g=Date.UTC(y,mo-1,d,h,mi);
+ try{var f=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Zagreb",hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"});
+  var off=function(t){var p={};f.formatToParts(new Date(t)).forEach(function(x){p[x.type]=x.value});return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-t};
+  var t=g-off(g);return g-off(t)}catch(e){return new Date(y,mo-1,d,h,mi).getTime()}}
+function publishAt(s){s=String(s||"").trim();if(!s||/^odmah$/i.test(s))return null;
+ var y,mo,d,h,mi,m=s.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})\.?(?:\s+(\d{1,2})[:.](\d{2}))?$/);
+ if(m){d=+m[1];mo=+m[2];y=+m[3];h=+(m[4]||0);mi=+(m[5]||0)}
+ else{m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]+(\d{1,2}):(\d{2}))?$/);if(!m)return Infinity;y=+m[1];mo=+m[2];d=+m[3];h=+(m[4]||0);mi=+(m[5]||0)}
+ if(mo<1||mo>12||d<1||h>23||mi>59||new Date(Date.UTC(y,mo-1,d)).getUTCDate()!==d)return Infinity;
+ return zagrebMs(y,mo,d,h,mi)}
+var newsTimer=0;
+function armNews(){clearTimeout(newsTimer);var now=Date.now(),next=Infinity;
+ CLUB.news.forEach(function(n){if(n.at!=null&&isFinite(n.at)&&n.at>now&&n.at<next)next=n.at});
+ if(next===Infinity)return;
+ newsTimer=setTimeout(function(){renderNews();renderHome();armNews()},Math.min(next-now+1000,2147000000))}
 function newsCard(n,full){var c=el("article","card");c.appendChild(el("span","tag",fmtLong(n.date)));c.appendChild(el("h3",null,n.title));
  var b=n.body||"";c.appendChild(el("p",null,(full||b.length<=160)?b:b.slice(0,157)+"…"));return c}
 function renderNews(){var g=$("news");g.textContent="";var l=sortedNews();
@@ -690,7 +706,7 @@ function loadSheets(){var S=CLUB.sheets||{};
   .then(function(t){CLUB[key]=toObjs(parseCSV(t)).map(map).filter(Boolean);done()}).catch(function(){})}
  go('gallery',function(r){var u=httpsOnly(r.poveznica||r.link);return u?{type:/^(video|film)/i.test(r.vrsta||'')?'video':'foto',src:u,thumb:httpsOnly(r['mala slika']),title:r.naslov||'',date:normDate(r.datum),event:r.dogadaj||''}:null},renderGallery);
  go("standings",function(r){return r.klub?{age:r.uzrast,comp:r.natjecanje,pos:r.mjesto,club:r.klub,p:r.utakmice,w:r.pobjede,d:r.nerijeseno,l:r.porazi,goals:r.golovi,pts:r.bodovi}:null},renderStandings);
- go("news",function(r){return (r.naslov&&(r.objavi===undefined||/^(da|true|1|x|objavi)$/i.test(String(r.objavi).trim())))?{title:r.naslov,date:normDate(r.datum),body:r.tekst||""}:null},function(){renderNews();renderHome()});
+ go("news",function(r){return (r.naslov&&(r.objavi===undefined||/^(da|true|1|x|objavi)$/i.test(String(r.objavi).trim())))?{title:r.naslov,date:normDate(r.datum),body:r.tekst||"",at:publishAt(r["vrijeme objave"]||r.vrijeme)}:null},function(){renderNews();renderHome();armNews()});
  go("trainings",function(r){return r.skupina?{grp:r.skupina,day:r.dan||"",time:r.vrijeme||"",place:r.mjesto||""}:null},renderTrainings);
  go("matches",function(r){return (r.domacin&&r.gost)?{age:r.uzrast,comp:r.natjecanje,round:r.kolo,date:normDate(r.datum),time:normTime(r.sat),home:r.domacin,away:r.gost,result:(r.rezultat||"").replace(/\s+/g,""),bb:/^(da|bb|1|true)$/i.test(r.bb||""),homeCrest:httpsOnly(r["grb domacina"]),awayCrest:httpsOnly(r["grb gosta"])}:null},function(){renderMatches();renderHome()})}
 
